@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  web:
+    build:
+      context: ./html
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    volumes:
+      - ./html:/usr/share/nginx/html
+    networks:
+      - app-network
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
